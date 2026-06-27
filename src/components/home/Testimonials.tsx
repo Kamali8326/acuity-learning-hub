@@ -17,7 +17,6 @@ export default function Testimonials() {
     let width = (canvas.width = canvas.offsetWidth);
     let height = (canvas.height = canvas.offsetHeight);
 
-    // High density constellation count matching image_8aeb6b.png
     const totalParticles = 120;
     const particles: Array<{
       x: number;
@@ -30,15 +29,11 @@ export default function Testimonials() {
       opacity: number;
     }> = [];
 
-    // Initialize particles clustered inside a diagonal constraint matching image_8aeb6b.png
     const initParticles = () => {
       particles.length = 0;
       for (let i = 0; i < totalParticles; i++) {
-        // Linear interpolation pushing points heavily towards the bottom right corner
-        const progression = Math.pow(Math.random(), 2); // Exponential bias
-        
-        // Generate coordinates along a diagonal slope from bottom-right towards top-left
-        const angleOffset = Math.random() * Math.PI * 0.5; // 0 to 90 degrees
+        const progression = Math.pow(Math.random(), 2);
+        const angleOffset = Math.random() * Math.PI * 0.5;
         const distance = (1 - progression) * Math.min(width, height) * 0.9;
         
         const targetX = width - Math.cos(angleOffset) * distance;
@@ -49,10 +44,10 @@ export default function Testimonials() {
           y: targetY,
           baseX: targetX,
           baseY: targetY,
-          radius: Math.random() * 3.5 + 0.8, // Mixed sizes (fine pinpoints to bold dots)
-          speed: Math.random() * 0.15 + 0.05, // Subtle, high-end micro drifting
+          radius: Math.random() * 3.5 + 0.8,
+          speed: Math.random() * 0.15 + 0.05,
           angle: Math.random() * Math.PI * 2,
-          opacity: progression * 0.75 + 0.1 // Clear structural fade moving inward
+          opacity: progression * 0.75 + 0.1
         });
       }
     };
@@ -67,39 +62,31 @@ export default function Testimonials() {
     };
     window.addEventListener("resize", handleResize);
 
-    // High-performance rendering loop
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Check current lookbook mode state to shift particle color ink dynamically
       const isDarkMode = document.documentElement.classList.contains("dark");
       
-      // Fixed the syntax typo here to compile successfully
       const r = isDarkMode ? 148 : 30;
       const g = isDarkMode ? 163 : 41;
       const b = isDarkMode ? 184 : 59;
 
       for (let i = 0; i < totalParticles; i++) {
         const p = particles[i];
-
-        // Micro organic drift loop
         p.angle += 0.002;
         p.x += Math.cos(p.angle) * p.speed;
         p.y += Math.sin(p.angle) * p.speed;
 
-        // Reset tracking boundaries if drift moves past corner threshold
         if (p.x < width * 0.2 || p.y < height * 0.2) {
           p.x = p.baseX;
           p.y = p.baseY;
         }
 
-        // Render clean ink circles verbatim to the source image style
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${p.opacity})`;
         ctx.fill();
       }
-
       animationFrameId = requestAnimationFrame(render);
     };
 
@@ -113,14 +100,11 @@ export default function Testimonials() {
 
   return (
     <section className="py-24 sm:py-28 surface-tint relative overflow-hidden">
-      
-      {/* --- CORNER DIAGONAL CONSTELLATION CANVAS --- */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-90"
       />
 
-      {/* Main Structural Page Layout */}
       <div className="container-page relative z-10 flex flex-col gap-12">
         <SectionHeading eyebrow="Testimonials" heading="What schools and students say" align="center" />
 

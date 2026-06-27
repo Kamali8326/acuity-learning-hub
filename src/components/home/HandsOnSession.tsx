@@ -29,7 +29,7 @@ export default function HandsOnSession() {
                     <Check className="w-3.5 h-3.5 text-accent-600 dark:text-accent-400" />
                   </span>
                   {o}
-                </li> // 💻 FIXED: Changed from </td> to </li> here!
+                </li>
               ))}
             </ul>
 
